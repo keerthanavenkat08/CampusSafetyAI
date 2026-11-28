@@ -1,0 +1,87 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.env.txt
+
+# Python environments
+.venv/
+.venv-wsl/
+venv/
+__pycache__/
+*.py[cod]
+
+# Logs and backups
+*.log
+*.tmp
+*.bak
+*_before_*.py
+
+# Large archives and videos
+*.zip
+*.mp4
+
+# Private ID-card test images
+id_card_*.jpg
+id_card_*.jpeg
+
+# Generated incident information
+alerts/evidence/
+alerts/incidents/
+alerts/notifications/
+alerts/live_frame.jpg
+alerts/live_status.json
+alerts/people_count.txt
+
+# Datasets and test recordings
+data/
+datasets/
+normal_test_clips/
+running_test_clips/
+violence_test_clips/
+test_videos/
+
+# Generated training outputs
+runs/
+
+# Generated results
+results/
+
+# OS and IDE
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Runtime alert files
+alerts/*.jpg
+alerts/*.jpeg
+alerts/*.json
+alerts/*.tmp.*
+
+# Internal repair notes and duplicate verified files
+README_REPAIR_NOTES.md
+app_verified_*.py
+campus_safety_demo1_verified_*.py
+notification_service_verified_*.py
+
+# Duplicate pose model
+/yolo11n-pose.pt
+
+# Runtime alert files
+alerts/*.jpg
+alerts/*.jpeg
+alerts/*.json
+alerts/*.tmp.*
+
+# Internal repair notes and duplicate verified files
+README_REPAIR_NOTES.md
+app_verified_*.py
+campus_safety_demo1_verified_*.py
+notification_service_verified_*.py
+
+# Duplicate pose model
+/yolo11n-pose.pt
+
+# Duplicate person model
+/src/yolo11n.pt

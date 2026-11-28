@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CampusSafetyAI Mobile</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0b1020;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        video {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 15px;
+            background: black;
+        }
+
+        button {
+            padding: 14px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        #start {
+            background: green;
+            color: white;
+        }
+
+        #stop {
+            background: red;
+            color: white;
+        }
+
+        #status {
+            margin: 15px;
+        }
+
+        img {
+            width: 100%;
+            max-width: 700px;
+            margin-top: 15px;
+            border-radius: 15px;
+            background: black;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🏫 CampusSafetyAI</h1>
+<p>Mobile Safety Camera</p>
+
+<video id="camera" autoplay playsinline muted></video>
+
+<div id="status">
+    Camera not started
+</div>
+
+<button id="start">Start Camera</button>
+<button id="stop">Stop Camera</button>
+
+<h2>🤖 AI Processed View</h2>
+
+<img id="ai" src="/live-frame">
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<script>
+
+const video = document.getElementById("camera");
+const canvas = document.getElementById("canvas");
+const status = document.getElementById("status");
+const ai = document.getElementById("ai");
+
+const token = "{{ mobile_token }}";
+
+let stream = null;
+let timer = null;
+let uploading = false;
+
+document.getElementById("start").onclick = async function() {
+
+    try {
+
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: "environment"
+            },
+            audio: false
+        });
+
+        video.srcObject = stream;
+
+        status.innerText = "🟡 Camera opened — preparing upload...";
+
+        await video.play();
+
+        // Wait until the browser has real video dimensions.
+        const deadline = Date.now() + 5000;
+
+        while (
+            video.videoWidth === 0 &&
+            Date.now() < deadline
+        ) {
+            await new Promise(resolve =>
+                setTimeout(resolve, 50)
+            );
+        }
+
+        if (video.videoWidth === 0) {
+            throw new Error(
+                "Camera opened but video frames are not available"
+            );
+        }
+
+        status.innerText =
+            "🟢 Camera running — uploading frames";
+
+        if (timer) {
+            clearInterval(timer);
+        }
+
+        if (timer) {
+            clearTimeout(timer);
+        }
+
+        // Send the first frame immediately.
+        sendFrame();
+
+    } catch (error) {
+
+        status.innerText =
+            "❌ Camera error: " + error.name;
+
+        console.error(
+            "Camera/upload startup error:",
+            error
+        );
+    }
+};
+
+
+document.getElementById("stop").onclick = function() {
+
+    if (timer) {
+        clearTimeout(timer);
+        timer = null;
+    }
+
+    if (stream) {
+
+        stream.getTracks().forEach(
+            track => track.stop()
+        );
+
+        stream = null;
+    }
+
+    video.srcObject = null;
+
+    status.innerText = "Camera stopped";
+};
+
+
+async function sendFrame() {
+
+    if (
+        uploading ||
+        !stream ||
+        video.videoWidth === 0
+    ) {
+        return;
+    }
+
+    uploading = true;
+
+    try {
+
+        canvas.width = 640;
+
+        canvas.height =
+            Math.round(
+                640 *
+                video.videoHeight /
+                video.videoWidth
+            );
+
+        const ctx =
+            canvas.getContext("2d");
+
+        ctx.drawImage(
+            video,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        const blob = await new Promise(
+            (resolve, reject) => {
+
+                canvas.toBlob(
+                    result => {
+
+                        if (!result) {
+                            reject(
+                                new Error(
+                                    "JPEG creation failed"
+                                )
+                            );
+                            return;
+                        }
+
+                        resolve(result);
+                    },
+                    "image/jpeg",
+                    0.7
+                );
+            }
+        );
+
+        const controller =
+            new AbortController();
+
+        const timeout =
+            setTimeout(
+                () => controller.abort(),
+                2000
+            );
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/mobile-frame",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "image/jpeg",
+
+                            "X-Mobile-Token":
+                                token
+                        },
+
+                        body: blob,
+
+                        signal:
+                            controller.signal
+                    }
+                );
+
+            if (!response.ok) {
+
+                console.log(
+                    "Frame upload failed:",
+                    response.status
+                );
+            }
+
+        } finally {
+
+            clearTimeout(timeout);
+        }
+
+    } catch (error) {
+
+        console.log(
+            "Frame upload error:",
+            error
+        );
+
+    } finally {
+
+        uploading = false;
+
+        // Schedule the next frame only after this
+        // upload has finished or timed out.
+        if (stream) {
+
+            timer = setTimeout(
+                sendFrame,
+                200
+            );
+        }
+    }
+}
+
+
+setInterval(function() {
+
+    ai.src =
+        "/live-frame?t=" +
+        Date.now();
+
+}, 100);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusSafetyAI | Administration</title>
+<style>
+:root{--navy:#102d42;--navy2:#0b2233;--teal:#0b8588;--teal-light:#dff2f0;--ink:#1b3a4e;--muted:#788d9b;--line:#e4edf0;--bg:#f4f7f9;--white:#fff;--green:#16846b;--red:#c44b53;--amber:#bd8127;--shadow:0 8px 26px rgba(21,57,73,.065)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+.shell{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}.sidebar{background:linear-gradient(180deg,var(--navy2),var(--navy));color:#eaf3f5;padding:25px 16px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 9px 27px;border-bottom:1px solid #ffffff1c}.brand-icon{width:41px;height:41px;border-radius:12px;background:#fff;border:1px solid #ffffff20;display:grid;place-items:center;overflow:hidden}.brand-icon img{width:100%;height:100%;object-fit:contain;padding:3px}.brand h1{font-size:16px;margin:0}.brand p{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#9ebcc8;margin:5px 0 0}.side-heading{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#7998a7;padding:25px 11px 10px}.nav a{display:flex;gap:12px;align-items:center;color:#b8ccd4;text-decoration:none;padding:12px 11px;border-radius:9px;margin:3px 0;font-size:12px;font-weight:650}.nav a:hover,.nav a.active{background:#ffffff16;color:#fff}.nav a.active{box-shadow:inset 3px 0 #45c7b5}.nav-icon{width:20px;text-align:center;font-size:16px}.sidebar-foot{margin-top:auto;padding:14px 10px 0;border-top:1px solid #ffffff1b;color:#8eabb8;font-size:10px;line-height:1.7}.sidebar-foot strong{display:block;color:#dce9ed;font-size:11px}
+.content{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.crumb{font-size:12px;color:#8a9aa4}.crumb strong{color:#2c4d61}.top-actions{display:flex;align-items:center;gap:14px;font-size:12px;color:#657d8c}.admin-pill{background:#edf7f6;color:#087b78;padding:7px 11px;border-radius:18px;font-weight:800;font-size:10px;letter-spacing:.5px}.logout{color:#fff;text-decoration:none;background:#bd4853;padding:9px 14px;border-radius:8px;font-weight:700}
+main{padding:27px 30px 40px;max-width:1650px;margin:0 auto}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--teal);font-weight:850}.heading h2{margin:6px 0 5px;font-size:25px;color:var(--navy)}.heading p{margin:0;color:var(--muted);font-size:12px}.date-chip{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:11px;color:#637d8a}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:17px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 18px;box-shadow:var(--shadow)}.stat-head{display:flex;justify-content:space-between;align-items:center;color:#738895;font-size:11px;font-weight:700}.stat-icon{width:34px;height:34px;border-radius:10px;background:#eaf5f4;display:grid;place-items:center;font-size:17px}.stat-value{font-size:27px;font-weight:850;color:var(--navy);margin-top:10px}.stat-note{font-size:10px;color:#91a0a9;margin-top:3px}
+.analytics-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #edf2f4}.panel-head h3{font-size:13px;margin:0;color:var(--navy)}.panel-head span{font-size:10px;color:#8b9aa3}.chart-body{padding:18px}.bar-row{display:grid;grid-template-columns:118px minmax(50px,1fr) 30px;gap:10px;align-items:center;margin:13px 0}.bar-label{font-size:11px;color:#607887;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-track{height:9px;background:#eff4f5;border-radius:20px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,#0c8587,#54bdb0);border-radius:20px;min-width:0}.bar-fill.red{background:linear-gradient(90deg,#c04b55,#e18b8e)}.bar-fill.amber{background:linear-gradient(90deg,#bb8129,#e6bc6b)}.bar-count{text-align:right;font-size:11px;color:#34576a;font-weight:800}.empty-chart{padding:30px 10px;text-align:center;color:#8999a2;font-size:11px}
+.trend{display:flex;align-items:flex-end;gap:12px;height:166px;padding:10px 5px 0}.trend-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}.trend-num{font-size:10px;color:#718794}.trend-bar-bg{height:112px;width:100%;display:flex;align-items:flex-end;justify-content:center}.trend-bar{width:min(28px,75%);min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#50bdb1,#0c8587)}.trend-day{font-size:9px;color:#82939d;white-space:nowrap}
+.lower-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:16px}.notification-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:15px}.notify-card{padding:12px 10px;border-radius:9px;background:#f7fafb;border:1px solid #edf2f4}.notify-card span{display:block;font-size:9px;color:#7b909d;font-weight:800;letter-spacing:.4px}.notify-card strong{display:block;font-size:22px;color:var(--navy);margin-top:7px}.notify-card.sent strong{color:var(--green)}.notify-card.failed strong{color:var(--red)}.log-list{padding:7px 16px 13px}.log-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #eef2f4;font-size:10px}.log-item:last-child{border:0}.log-item strong{display:block;color:#34566a;font-size:11px;margin-bottom:4px}.log-item small{color:#8a9aa3}.status{font-size:9px;font-weight:850;padding:5px 7px;border-radius:12px;height:max-content;background:#e8f5ef;color:#21785c;white-space:nowrap}.status.failed{background:#fff0f0;color:#b53e48}.status.pending{background:#fff6e6;color:#a46a16}
+.health-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:15px}.health-item{padding:12px;background:#f8fafb;border-radius:9px;border:1px solid #edf2f4}.health-item span{display:block;font-size:9px;color:#80929d;text-transform:uppercase;letter-spacing:.6px}.health-item strong{display:block;font-size:12px;margin-top:7px;color:#284e62}.health-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c28b36;margin-right:6px}.health-dot.on{background:#169874}
+.table-panel{margin-bottom:16px}.table-tools{display:flex;gap:8px;padding:13px 16px;border-bottom:1px solid #edf2f4}.table-tools input,.table-tools select{height:34px;border:1px solid #dfe9ec;border-radius:7px;padding:0 10px;background:#fbfdfe;color:#425e6e;font-size:10px;outline:none}.table-tools input{width:min(330px,55%)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:12px 14px;border-bottom:1px solid #edf2f4;text-align:left;font-size:10px}th{background:#fafcfd;color:#8798a2;text-transform:uppercase;letter-spacing:.7px;font-size:9px}td{color:#526d7b}.incident-id{font-weight:800;color:#2a5269}.sev{font-size:9px;font-weight:800;padding:4px 7px;border-radius:12px;background:#fff1e6;color:#aa6028}.sev.critical{background:#fde8e9;color:#b63c47}.sev.medium{background:#fff5df;color:#a36d17}.sev.low{background:#e9f5ef;color:#26745a}.state{font-size:9px;font-weight:800;color:#ad642e;background:#fff2e9;padding:4px 7px;border-radius:12px}.state.closed,.state.resolved{color:#24745b;background:#e9f5ef}
+.note{padding:0 18px 14px;font-size:10px;color:#8b9ba4;line-height:1.6}.foot{text-align:right;color:#95a3ab;font-size:10px;margin-top:13px}
+@media(max-width:1200px){.stat-grid{grid-template-columns:repeat(2,1fr)}.analytics-grid,.lower-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 15px}.top-actions span:not(.admin-pill){display:none}main{padding:20px 13px}.heading{align-items:flex-start;flex-direction:column}.health-grid{grid-template-columns:1fr 1fr}.notification-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.stat-grid{gap:8px}.stat{padding:13px}.stat-value{font-size:22px}.bar-row{grid-template-columns:90px minmax(35px,1fr) 22px;gap:7px}}
+
+.evidence-thumb{border:0;background:none;padding:0;cursor:pointer}
+.evidence-thumb img{width:65px;height:46px;object-fit:cover;border-radius:6px;border:1px solid #dce7eb;display:block}
+.evidence-link{font-size:10px;color:#087f80;font-weight:700;text-decoration:none}
+.no-evidence{color:#a0adb5;font-size:10px}
+.evidence-modal{display:none;position:fixed;z-index:9999;inset:0;background:rgba(5,17,26,.91);align-items:center;justify-content:center;padding:45px 20px}
+.evidence-modal.visible{display:flex}
+.evidence-modal img{max-width:95vw;max-height:88vh;object-fit:contain;border-radius:9px}
+.evidence-close{position:absolute;right:25px;top:12px;border:0;background:#ffffff20;color:white;font-size:36px;width:45px;height:45px;border-radius:50%;cursor:pointer}
+
+
+.xai-cell{min-width:175px}
+.xai-details{font-size:11px;min-width:160px}
+.xai-details summary{cursor:pointer;color:#087f80;font-weight:700;padding:7px 9px;border:1px solid #cce6e3;border-radius:7px;background:#f0faf8;white-space:nowrap}
+.xai-details[open] summary{background:#e1f5f1}
+.xai-content{margin-top:9px;padding:12px;background:#f7fafb;border:1px solid #e1eaed;border-radius:8px;min-width:220px;max-width:340px;white-space:normal}
+.xai-content h4{font-size:11px;color:#17465a;margin:10px 0 4px}
+.xai-content h4:first-child{margin-top:0}
+.xai-content p{font-size:11px;line-height:1.6;color:#526875;margin:0}
+.xai-detail-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #e5edef;font-size:10px;line-height:1.5}
+.xai-detail-row strong{color:#315365;text-transform:capitalize}
+.xai-detail-row span{color:#526875;text-align:right;overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon"><img src="{{ url_for('static', filename='atme_logo.png') }}" alt="ATME College of Engineering"></div><div><h1>CampusSafetyAI</h1><p>ATME · Administration</p></div></div>
+    <div class="side-heading">MANAGEMENT</div>
+    <nav class="nav">
+      <a class="active" href="{{ url_for('admin_dashboard') }}"><span class="nav-icon">▦</span>Overview</a>
+      <a href="#analytics"><span class="nav-icon">📊</span>Incident Analytics</a>
+      <a href="#incident-history"><span class="nav-icon">📁</span>Incident History</a>
+      <a href="#notifications"><span class="nav-icon">✉️</span>Notifications</a>
+      <a href="#system-health"><span class="nav-icon">⚙️</span>System Health</a>
+      <a href="#activity"><span class="nav-icon">🕘</span>System Activity</a>
+    </nav>
+    <div class="sidebar-foot"><strong>Administrator workspace</strong>Review trends, incident records and notification delivery from the CampusSafetyAI system.</div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <div class="crumb">CampusSafetyAI &nbsp;/&nbsp; <strong>Administration Overview</strong></div>
+      <div class="top-actions"><span class="admin-pill">ADMINISTRATOR</span><span>Signed in as <strong>{{ username }}</strong></span><a class="logout" href="{{ url_for('logout') }}">Logout</a></div>
+    </header>
+
+    <main>
+      <section class="heading">
+        <div><div class="eyebrow">CAMPUS SAFETY MANAGEMENT</div><h2>Administration Overview</h2><p>Incident analytics, notification records and monitoring system overview.</p></div>
+        <div class="date-chip">📅 {{ now_label|default('Live system overview') }}</div>
+      </section>
+
+      <section class="stat-grid">
+        <div class="stat"><div class="stat-head"><span>Total Incidents</span><span class="stat-icon">📋</span></div><div class="stat-value">{{ analytics.total }}</div><div class="stat-note">Records stored in incident history</div></div>
+        <div class="stat"><div class="stat-head"><span>Critical Incidents</span><span class="stat-icon">🚨</span></div><div class="stat-value">{{ analytics.critical }}</div><div class="stat-note">Severity marked CRITICAL</div></div>
+        <div class="stat"><div class="stat-head"><span>Open Incidents</span><span class="stat-icon">⏳</span></div><div class="stat-value">{{ analytics.open }}</div><div class="stat-note">Records currently marked OPEN</div></div>
+        <div class="stat"><div class="stat-head"><span>Resolved / Closed</span><span class="stat-icon">✅</span></div><div class="stat-value">{{ analytics.resolved }}</div><div class="stat-note">Only records marked RESOLVED or CLOSED</div></div>
+      </section>
+
+      <section class="analytics-grid" id="analytics">
+        <div class="panel">
+          <div class="panel-head"><h3>Incidents by Category</h3><span>All stored incident records</span></div>
+          <div class="chart-body">
+            {% if analytics.category_counts %}
+              {% for item in analytics.category_counts %}
+              <div class="bar-row"><div class="bar-label">{{ item.name }}</div><div class="bar-track"><div class="bar-fill" style="width:{{ (item.count / (analytics.total if analytics.total else 1) * 100)|round(1) }}%"></div></div><div class="bar-count">{{ item.count }}</div></div>
+              {% endfor %}
+            {% else %}<div class="empty-chart">No incident category data is available yet.</div>{% endif %}
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Severity Distribution</h3><span>By recorded severity</span></div>
+          <div class="chart-body">
+            {% for label, count in analytics.severity_counts.items() %}
+            <div class="bar-row"><div class="bar-label">{{ label }}</div><div class="bar-track"><div class="bar-fill {{ 'red' if label == 'CRITICAL' else ('amber' if label == 'HIGH' else '') }}" style="width:{{ (count / (analytics.total if analytics.total else 1) * 100)|round(1) }}%"></div></div><div class="bar-count">{{ count }}</div></div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom:16px">
+        <div class="panel-head"><h3>Seven-Day Incident Trend</h3><span>Counts grouped by incident timestamp</span></div>
+        <div class="chart-body">
+          <div class="trend">
+            {% for day in analytics.trend %}
+            <div class="trend-col">
+              <div class="trend-num">{{ day.count }}</div>
+              <div class="trend-bar-bg"><div class="trend-bar" style="height:{{ (day.count / (analytics.max_trend_count if analytics.max_trend_count else 1) * 100)|round(1) }}%"></div></div>
+              <div class="trend-day">{{ day.label }}</div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel" id="notifications">
+          <div class="panel-head"><h3>✉️ Email Notification Monitoring</h3><span>From saved notification JSON logs</span></div>
+          <div class="notification-grid">
+            <div class="notify-card sent"><span>SENT</span><strong>{{ notification_summary.SENT }}</strong></div>
+            <div class="notify-card failed"><span>FAILED / NOT CONFIGURED</span><strong>{{ notification_summary.FAILED }}</strong></div>
+            <div class="notify-card"><span>PENDING</span><strong>{{ notification_summary.PENDING }}</strong></div>
+            <div class="notify-card"><span>OTHER STATUS</span><strong>{{ notification_summary.OTHER }}</strong></div>
+          </div>
+          <div class="log-list">
+            {% for log in notification_logs[:5] %}
+            <div class="log-item">
+              <div><strong>{{ log.get('incident_id','Incident') }}</strong><small>{{ log.get('timestamp','Time unavailable') }} · Security: {{ log.get('security',{}).get('status','UNKNOWN') }} · Admin: {{ log.get('admin',{}).get('status','UNKNOWN') }}</small></div>
+              {% set combined = (log.get('security',{}).get('status','') ~ ' ' ~ log.get('admin',{}).get('status',''))|upper %}
+              <span class="status {{ 'failed' if 'FAIL' in combined or 'NOT_CONFIGURED' in combined else ('pending' if 'PENDING' in combined else '') }}">{{ 'CHECK' if 'FAIL' in combined or 'NOT_CONFIGURED' in combined else ('PENDING' if 'PENDING' in combined else 'LOGGED') }}</span>
+            </div>
+            {% else %}<div class="empty-chart">No notification log records found.</div>{% endfor %}
+          </div>
+          <div class="note">“SENT” reflects the status saved by the notification service. It is not independent confirmation that the recipient opened or read the email.</div>
+        </div>
+
+        <div class="panel" id="system-health">
+          <div class="panel-head"><h3>⚙️ Monitoring System Status</h3><span>Latest live status file</span></div>
+          <div class="health-grid">
+            <div class="health-item"><span>AI heartbeat</span><strong><i class="health-dot {{ 'on' if camera_online else '' }}"></i>{{ 'Recent' if camera_online else 'Stale / unavailable' }}</strong></div>
+            <div class="health-item"><span>Camera ID</span><strong>{{ camera_id }}</strong></div>
+            <div class="health-item"><span>Processing FPS</span><strong>{{ "%.1f"|format(processing_fps|float) }}</strong></div>
+            {% for name, value in module_status.items() %}
+            <div class="health-item"><span>{{ name|replace('_',' ') }}</span><strong>{{ value }}</strong></div>
+            {% endfor %}
+          </div>
+          <div class="note">The heartbeat is based on the timestamp in alerts/live_status.json. Module entries appear only when the AI process writes them.</div>
+        </div>
+      </section>
+
+      <section class="panel table-panel" id="incident-history">
+        <div class="panel-head"><h3>📁 Complete Incident History</h3><span>{{ incidents|length }} records</span></div>
+        <div class="table-tools">
+          <input id="incidentSearch" type="search" placeholder="Search incident ID, type, camera or location…">
+          <select id="severityFilter"><option value="">All severities</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select>
+          <select id="statusFilter"><option value="">All statuses</option><option>OPEN</option><option>RESOLVED</option><option>CLOSED</option></select>
+        </div>
+        <div class="table-wrap">
+          <table id="incidentTable"><thead><tr><th>Incident ID</th><th>Category</th><th>Severity</th><th>Camera</th><th>Location</th><th>Timestamp</th><th>Status</th><th>Evidence</th><th>AI Explanation</th></tr></thead><tbody>
+          {% for incident in incidents %}
+            {% set event = incident.get('event', {}) %}
+            {% set context = incident.get('context', {}) %}
+            {% set status_value = incident.get('incident_status','OPEN') %}
+            <tr data-search="{{ (incident.get('incident_id','') ~ ' ' ~ event.get('type','') ~ ' ' ~ context.get('camera_id','') ~ ' ' ~ context.get('location',''))|lower }}" data-severity="{{ event.get('severity','MEDIUM')|upper }}" data-status="{{ status_value|upper }}">
+              <td class="incident-id">{{ incident.get('incident_id','N/A') }}</td>
+              <td>{{ event.get('type','UNKNOWN')|replace('_',' ') }}</td>
+              <td><span class="sev {{ event.get('severity','MEDIUM')|lower }}">{{ event.get('severity','MEDIUM') }}</span></td>
+              <td>{{ context.get('camera_id','N/A') }}</td>
+              <td>{{ context.get('location','N/A') }}</td>
+              <td>{{ context.get('timestamp','N/A') }}</td>
+              <td><span class="state {{ status_value|lower }}">{{ status_value }}</span></td>
+
+              <td>
+                {% set evidence_name = incident.get('_evidence_filename') %}
+                {% if evidence_name %}
+                  {% set evidence_url = url_for('evidence', filename=evidence_name) %}
+                  {% if evidence_name.lower().endswith(('.jpg','.jpeg','.png','.webp')) %}
+                    <button type="button" class="evidence-thumb"
+                            data-src="{{ evidence_url }}"
+                            onclick="openEvidence(this)" title="Enlarge evidence">
+                      <img src="{{ evidence_url }}" alt="Incident evidence" loading="lazy">
+                    </button>
+                  {% else %}
+                    <a class="evidence-link" href="{{ evidence_url }}" target="_blank" rel="noopener">View video</a>
+                  {% endif %}
+                {% else %}
+                  <span class="no-evidence">Not available</span>
+                {% endif %}
+              </td>
+
+              <td class="xai-cell">
+                {% set explanation = incident.get('explanation', {}) %}
+                {% if explanation is mapping and explanation %}
+                  <details class="xai-details">
+                    <summary>🧠 View AI Explanation</summary>
+                    <div class="xai-content">
+                      <h4>What was detected?</h4>
+                      <p>{{ explanation.get('what_was_detected', 'Not recorded')|replace('_', ' ') }}</p>
+
+                      <h4>Why was this alert generated?</h4>
+                      <p>{{ explanation.get('why_detected', 'Not recorded') }}</p>
+
+                      {% set xai = explanation.get('xai', {}) %}
+                      {% if xai is mapping and xai %}
+                        <h4>AI Decision Details</h4>
+                        {% for key, value in xai.items() %}
+                          <div class="xai-detail-row">
+                            <strong>{{ key|replace('_', ' ')|title }}:</strong>
+                            <span>{{ value }}</span>
+                          </div>
+                        {% endfor %}
+                      {% endif %}
+
+                      {% set extra = explanation.get('additional_details', {}) %}
+                      {% if extra is mapping and extra %}
+                        <h4>Additional Detection Details</h4>
+                        {% for key, value in extra.items() %}
+                          <div class="xai-detail-row">
+                            <strong>{{ key|replace('_', ' ')|title }}:</strong>
+                            <span>{{ value }}</span>
+                          </div>
+                        {% endfor %}
+                      {% elif extra %}
+                        <p>{{ extra }}</p>
+                      {% endif %}
+                    </div>
+                  </details>
+                {% else %}
+                  <span class="no-evidence">Explanation unavailable</span>
+                {% endif %}
+              </td>
+
+            </tr>
+          {% else %}
+            <tr><td colspan="9" style="text-align:center;padding:26px;color:#899aa3">No incidents have been recorded yet.</td></tr>
+          {% endfor %}
+          </tbody></table>
+        </div>
+      </section>
+
+      <section class="panel" id="activity">
+        <div class="panel-head"><h3>🕘 Recent System Activity</h3><span>Derived from incident and notification records</span></div>
+        <div class="log-list">
+          {% for incident in incidents[:5] %}
+          <div class="log-item"><div><strong>{{ incident.get('event',{}).get('type','UNKNOWN')|replace('_',' ') }} incident created · {{ incident.get('incident_id','') }}</strong><small>{{ incident.get('context',{}).get('timestamp','Time unavailable') }} · {{ incident.get('context',{}).get('camera_id','Camera unavailable') }}</small></div><span class="status">INCIDENT</span></div>
+          {% else %}<div class="empty-chart">No incident activity is available.</div>{% endfor %}
+        </div>
+        <div class="note">A separate audit-log subsystem was not present in the supplied backend files, so this panel shows actual incident activity rather than fabricated audit events.</div>
+      </section>
+      <div class="foot">CampusSafetyAI · Administration &amp; Analytics</div>
+    </main>
+  </div>
+</div>
+<script>
+(function(){
+  const search=document.getElementById("incidentSearch");
+  const severity=document.getElementById("severityFilter");
+  const status=document.getElementById("statusFilter");
+  const rows=[...document.querySelectorAll("#incidentTable tbody tr[data-search]")];
+  function apply(){
+    const q=(search.value||"").trim().toLowerCase();
+    const s=(severity.value||"").toUpperCase();
+    const st=(status.value||"").toUpperCase();
+    rows.forEach(row=>{
+      const matchText=!q||row.dataset.search.includes(q);
+      const matchSeverity=!s||row.dataset.severity===s;
+      const matchStatus=!st||row.dataset.status===st;
+      row.style.display=(matchText&&matchSeverity&&matchStatus)?"":"none";
+    });
+  }
+  search.addEventListener("input",apply);
+  severity.addEventListener("change",apply);
+  status.addEventListener("change",apply);
+})();
+</script>
+
+<div id="evidenceModal" class="evidence-modal"
+     onclick="if(event.target===this)closeEvidence()">
+  <button type="button" class="evidence-close"
+          onclick="closeEvidence()" aria-label="Close">&times;</button>
+  <img id="evidenceLarge" src="" alt="Enlarged incident evidence">
+</div>
+<script>
+function openEvidence(button) {
+  document.getElementById("evidenceLarge").src = button.dataset.src;
+  document.getElementById("evidenceModal").classList.add("visible");
+  document.body.style.overflow = "hidden";
+}
+function closeEvidence() {
+  document.getElementById("evidenceModal").classList.remove("visible");
+  document.getElementById("evidenceLarge").src = "";
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeEvidence();
+});
+</script>
+
+
+<script>
+(() => {
+  const initialLatestId = {{ (incidents[0].get('incident_id', '') if incidents else '')|tojson }};
+  const initialNotificationSignature = {{ (incidents[0].get('incident_id', '') ~ '|' ~ incidents[0].get('notification', {}).get('security', {}).get('status', '') ~ '|' ~ incidents[0].get('notification', {}).get('admin', {}).get('status', '') if incidents else '')|tojson }};
+  let reloading = false;
+  async function checkForNewRecords() {
+    try {
+      const response = await fetch(`/api/dashboard-state?t=${Date.now()}`, { cache: "no-store" });
+      if (!response.ok) return;
+      const state = await response.json();
+      const changed = (state.latest_incident_id || "") !== initialLatestId ||
+        (state.notification_signature || "") !== initialNotificationSignature;
+      if (changed && !reloading) {
+        reloading = true;
+        window.location.reload();
+      }
+    } catch (error) {
+      console.debug("Admin dashboard refresh skipped:", error);
+    }
+  }
+  window.setInterval(checkForNewRecords, 3000);
+})();
+</script>
+
+</body>
+</html>

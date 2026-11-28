@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusSafetyAI | Security Operations</title>
+<style>
+:root{--navy:#12384c;--navy2:#0c2b3d;--teal:#0b8588;--teal2:#0b6f73;--mint:#e8f6f4;--ink:#19384f;--muted:#718596;--line:#e3edf0;--bg:#f3f7f9;--white:#fff;--red:#c93d48;--amber:#bd8127;--green:#16836b;--shadow:0 8px 26px rgba(21,57,73,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+.topbar{height:76px;background:linear-gradient(105deg,var(--navy2),var(--navy));color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px;box-shadow:0 4px 15px #14394b20}
+.brand{display:flex;align-items:center;gap:13px}.brandmark{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;border:1px solid #ffffff2b;overflow:hidden}.brandmark img{width:100%;height:100%;object-fit:contain;padding:3px}.brand h1{font-size:19px;margin:0;letter-spacing:.2px}.brand p{font-size:11px;color:#bcd5df;margin:4px 0 0;letter-spacing:1.1px;text-transform:uppercase}
+.userbar{display:flex;align-items:center;gap:15px;font-size:13px;color:#dbe9ee}.role-pill{background:#ffffff17;border:1px solid #ffffff2b;padding:7px 11px;border-radius:20px}.logout{color:white;text-decoration:none;font-weight:650;background:#bd4550;padding:9px 14px;border-radius:8px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 76px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 15px}.side-label{font-size:10px;color:#91a2ad;font-weight:800;letter-spacing:1.2px;padding:0 12px 12px}.nav-link{display:flex;align-items:center;gap:11px;padding:12px;border-radius:9px;color:#526b7b;text-decoration:none;font-size:13px;font-weight:650;margin-bottom:5px}.nav-link.active,.nav-link:hover{background:var(--mint);color:var(--teal2)}.nav-icon{width:22px;text-align:center;font-size:17px}.side-note{margin:30px 5px 0;padding:13px;border-radius:10px;background:#f4f8fa;color:#718596;font-size:11px;line-height:1.6}.side-note strong{display:block;color:#294b5f;margin-bottom:4px}
+main{padding:27px 30px 40px;max-width:1600px;width:100%;margin:0 auto}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);font-weight:800}.page-heading h2{font-size:25px;margin:6px 0 5px;color:var(--navy)}.page-heading p{font-size:13px;color:var(--muted);margin:0}.live-badge{display:flex;align-items:center;gap:8px;padding:9px 13px;background:#fff;border:1px solid var(--line);border-radius:22px;font-size:12px;font-weight:700;color:#516b79}.pulse{width:8px;height:8px;border-radius:50%;background:#19a47d;box-shadow:0 0 0 4px #19a47d20}.pulse.offline{background:#cf5962;box-shadow:0 0 0 4px #cf596220}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.metric{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 18px;box-shadow:var(--shadow);min-height:106px}.metric-top{display:flex;justify-content:space-between;align-items:center;color:#6e8491;font-size:12px;font-weight:650}.metric-icon{width:32px;height:32px;border-radius:9px;background:#eaf5f4;display:grid;place-items:center;font-size:17px}.metric-value{font-size:27px;font-weight:800;color:var(--navy);margin-top:9px}.metric-sub{font-size:10px;color:#8a9ba5;margin-top:3px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:17px 19px;border-bottom:1px solid #edf2f4}.panel-head h3{font-size:14px;margin:0;color:var(--navy)}.panel-head span{font-size:11px;color:#8597a2}.main-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,.9fr);gap:17px;margin-bottom:18px}.camera-wrap{background:#0d1d29;padding:10px;min-height:365px;display:flex;align-items:center;justify-content:center}.camera-wrap img{width:100%;max-height:520px;object-fit:contain;display:block;border-radius:7px}.camera-placeholder{color:#b5c8d2;text-align:center;padding:30px;line-height:1.7;font-size:13px}.camera-foot{padding:10px 16px;display:flex;justify-content:space-between;gap:10px;color:#788d99;font-size:11px}.camera-foot strong{color:#35576a}
+.alert-list{padding:12px 15px;max-height:410px;overflow:auto}.alert-item{padding:13px 12px;margin-bottom:10px;background:#fffafa;border:1px solid #f3e4e5;border-left:3px solid var(--red);border-radius:9px}.alert-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.alert-item h4{margin:0;font-size:13px;color:#28485b}.severity{font-size:9px;letter-spacing:.5px;font-weight:800;padding:5px 7px;border-radius:12px;background:#fae8e9;color:#b63b45}.severity.medium{background:#fff4df;color:#a66b14}.severity.low{background:#e9f5ef;color:#24765c}.alert-meta{font-size:11px;color:#7c8f9a;line-height:1.7;margin-top:7px}.empty{padding:38px 18px;text-align:center;color:#16836b;font-size:13px}
+.detector-panel{margin-bottom:18px}.detector-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;padding:15px}.detector{border:1px solid var(--line);border-radius:10px;padding:13px 12px;background:#fbfdfe}.detector-name{font-size:11px;color:#627986;font-weight:700}.detector-state{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;margin-top:9px;color:#16836b}.detector-state.alert{color:#c43c48}.state-dot{width:7px;height:7px;background:#1b9b7d;border-radius:50%}.detector-state.alert .state-dot{background:#cf4b54}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 16px;text-align:left;border-bottom:1px solid #edf2f4;font-size:11px}th{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#82949e;background:#fafcfd}td{color:#506978}.id{font-weight:750;color:#28536a}.tag{padding:4px 8px;border-radius:12px;background:#eff5f7;color:#506d7b;font-size:10px;font-weight:750}.tag.open{background:#fff0e8;color:#b45b2d}
+.footer-note{font-size:10px;color:#93a2ab;text-align:right;margin-top:13px}
+@media(max-width:1150px){.detector-grid{grid-template-columns:repeat(3,1fr)}.main-grid{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{display:none}main{padding:20px 14px}.topbar{padding:0 15px;height:68px}.brand h1{font-size:16px}.brand p{font-size:9px}.userbar{gap:7px;font-size:11px}.role-pill{display:none}.page-heading{align-items:flex-start;flex-direction:column}.detector-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.metric-grid{grid-template-columns:1fr 1fr;gap:9px}.metric{padding:13px;min-height:95px}.metric-value{font-size:22px}.camera-wrap{min-height:230px}}
+
+.evidence-thumb{border:0;background:none;padding:0;cursor:pointer}
+.evidence-thumb img{width:65px;height:46px;object-fit:cover;border-radius:6px;border:1px solid #dce7eb;display:block}
+.evidence-link{font-size:10px;color:#087f80;font-weight:700;text-decoration:none}
+.no-evidence{color:#a0adb5;font-size:10px}
+.evidence-modal{display:none;position:fixed;z-index:9999;inset:0;background:rgba(5,17,26,.91);align-items:center;justify-content:center;padding:45px 20px}
+.evidence-modal.visible{display:flex}
+.evidence-modal img{max-width:95vw;max-height:88vh;object-fit:contain;border-radius:9px}
+.evidence-close{position:absolute;right:25px;top:12px;border:0;background:#ffffff20;color:white;font-size:36px;width:45px;height:45px;border-radius:50%;cursor:pointer}
+
+
+.xai-cell{min-width:175px}
+.xai-details{font-size:11px;min-width:160px}
+.xai-details summary{cursor:pointer;color:#087f80;font-weight:700;padding:7px 9px;border:1px solid #cce6e3;border-radius:7px;background:#f0faf8;white-space:nowrap}
+.xai-details[open] summary{background:#e1f5f1}
+.xai-content{margin-top:9px;padding:12px;background:#f7fafb;border:1px solid #e1eaed;border-radius:8px;min-width:220px;max-width:340px;white-space:normal}
+.xai-content h4{font-size:11px;color:#17465a;margin:10px 0 4px}
+.xai-content h4:first-child{margin-top:0}
+.xai-content p{font-size:11px;line-height:1.6;color:#526875;margin:0}
+.xai-detail-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #e5edef;font-size:10px;line-height:1.5}
+.xai-detail-row strong{color:#315365;text-transform:capitalize}
+.xai-detail-row span{color:#526875;text-align:right;overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark"><img src="{{ url_for('static', filename='atme_logo.png') }}" alt="ATME College of Engineering"></div><div><h1>CampusSafetyAI</h1><p>ATME College of Engineering</p></div></div>
+  <div class="userbar"><span class="role-pill">SECURITY OPERATIONS</span><span>{{ username }}</span><a class="logout" href="{{ url_for('logout') }}">Logout</a></div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-label">OPERATIONS</div>
+    <a class="nav-link active" href="{{ url_for('security_dashboard') }}"><span class="nav-icon">▦</span>Live Dashboard</a>
+    <a class="nav-link" href="#live-camera"><span class="nav-icon">📹</span>Live Camera</a>
+    <a class="nav-link" href="#active-alerts"><span class="nav-icon">🚨</span>Active Alerts</a>
+    <a class="nav-link" href="#recent-incidents"><span class="nav-icon">📋</span>Recent Incidents</a>
+    <div class="side-note"><strong>Security workspace</strong>Monitor current camera activity and review active campus safety incidents.</div>
+  </aside>
+
+  <main>
+    <div class="page-heading">
+      <div><div class="eyebrow">LIVE OPERATIONS CENTRE</div><h2>Security Monitoring</h2><p>Real-time campus surveillance and incident response overview.</p></div>
+      <div class="live-badge"><span class="pulse {{ '' if camera_online else 'offline' }}"></span>{{ 'AI HEARTBEAT ACTIVE' if camera_online else 'NO RECENT AI HEARTBEAT' }}</div>
+    </div>
+
+    <section class="metric-grid">
+      <div class="metric"><div class="metric-top"><span>People Detected</span><span class="metric-icon">👥</span></div><div class="metric-value" id="peopleDetectedValue">{{ people_count|default(0) }}</div><div class="metric-sub">Latest AI status record</div></div>
+      <div class="metric"><div class="metric-top"><span>People in Restricted Area</span><span class="metric-icon">🚧</span></div><div class="metric-value" id="peopleRestrictedValue">{{ people_in_area|default(0) }}</div><div class="metric-sub">Latest AI status record</div></div>
+      <div class="metric"><div class="metric-top"><span>Processing Speed</span><span class="metric-icon">⚡</span></div><div class="metric-value" id="processingSpeedValue">{{ "%.1f"|format(processing_fps|float) }} <span style="font-size:13px">FPS</span></div><div class="metric-sub">Reported by the AI engine</div></div>
+      <div class="metric"><div class="metric-top"><span>Camera</span><span class="metric-icon">📷</span></div><div class="metric-value" id="cameraIdValue" style="font-size:21px">{{ camera_id }}</div><div class="metric-sub">{{ 'Recent AI frames received' if camera_online else 'No recent status update' }}</div></div>
+    </section>
+
+    <section class="main-grid">
+      <div class="panel" id="live-camera">
+        <div class="panel-head"><h3>📹 Live AI Camera Feed</h3><span>{{ camera_id }} · Annotated stream</span></div>
+        <div class="camera-wrap">
+          <img src="{{ url_for('video_feed') }}" alt="Live AI camera feed" onerror="this.style.display='none';document.getElementById('camera-empty').style.display='block';">
+          <div id="camera-empty" class="camera-placeholder" style="display:none">Camera stream is not available yet.<br>Start the AI webcam process and refresh this page.</div>
+        </div>
+        <div class="camera-foot"><span><strong>Stream:</strong> AI processed frame</span><span><strong>Status:</strong> {{ 'Active' if camera_online else 'Waiting for frames' }}</span></div>
+      </div>
+
+      <div class="panel" id="active-alerts">
+        <div class="panel-head"><h3>🚨 Active Incidents</h3><span id="openIncidentCount">{{ open_incidents|length }} open</span></div>
+        <div class="alert-list">
+          {% if open_incidents %}
+            {% for incident in open_incidents[:8] %}
+            <article class="alert-item">
+              <div class="alert-top"><h4>{{ incident.get('event', {}).get('type', 'Unknown')|replace('_',' ') }}</h4><span class="severity {{ incident.get('event', {}).get('severity','MEDIUM')|lower }}">{{ incident.get('event', {}).get('severity','MEDIUM') }}</span></div>
+              <div class="alert-meta">ID: {{ incident.get('incident_id','N/A') }}<br>Camera: {{ incident.get('context', {}).get('camera_id','N/A') }}<br>{{ incident.get('context', {}).get('timestamp','Timestamp unavailable') }}</div>
+            </article>
+            {% endfor %}
+          {% else %}
+            <div class="empty">✓ No open incidents are currently recorded.</div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel detector-panel">
+      <div class="panel-head"><h3>AI Detection Overview</h3><span>Based on recorded open incident types</span></div>
+      <div class="detector-grid">
+        {% for detector in detector_cards %}
+        <div class="detector">
+          <div class="detector-name">{{ detector.icon }} &nbsp;{{ detector.label }}</div>
+          <div class="detector-state {{ 'alert' if detector.active else '' }}"><span class="state-dot"></span>{{ 'OPEN ALERT' if detector.active else 'NO OPEN ALERT' }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel" id="recent-incidents">
+      <div class="panel-head"><h3>Recent Incident Records</h3><span id="recentIncidentCount">Latest {{ recent_incidents|length }} records</span></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Incident ID</th><th>Type</th><th>Severity</th><th>Camera</th><th>Timestamp</th><th>Status</th><th>Evidence</th><th>AI Explanation</th></tr></thead><tbody>
+        {% for incident in recent_incidents %}
+          <tr>
+            <td class="id">{{ incident.get('incident_id','N/A') }}</td>
+            <td>{{ incident.get('event', {}).get('type','UNKNOWN')|replace('_',' ') }}</td>
+            <td><span class="severity {{ incident.get('event', {}).get('severity','MEDIUM')|lower }}">{{ incident.get('event', {}).get('severity','MEDIUM') }}</span></td>
+            <td>{{ incident.get('context', {}).get('camera_id','N/A') }}</td>
+            <td>{{ incident.get('context', {}).get('timestamp','N/A') }}</td>
+            <td><span class="tag {{ 'open' if incident.get('incident_status','OPEN') == 'OPEN' else '' }}">{{ incident.get('incident_status','OPEN') }}</span></td>
+
+              <td>
+                {% set evidence_name = incident.get('_evidence_filename') %}
+                {% if evidence_name %}
+                  {% set evidence_url = url_for('evidence', filename=evidence_name) %}
+                  {% if evidence_name.lower().endswith(('.jpg','.jpeg','.png','.webp')) %}
+                    <button type="button" class="evidence-thumb"
+                            data-src="{{ evidence_url }}"
+                            onclick="openEvidence(this)" title="Enlarge evidence">
+                      <img src="{{ evidence_url }}" alt="Incident evidence" loading="lazy">
+                    </button>
+                  {% else %}
+                    <a class="evidence-link" href="{{ evidence_url }}" target="_blank" rel="noopener">View video</a>
+                  {% endif %}
+                {% else %}
+                  <span class="no-evidence">Not available</span>
+                {% endif %}
+              </td>
+
+              <td class="xai-cell">
+                {% set explanation = incident.get('explanation', {}) %}
+                {% if explanation is mapping and explanation %}
+                  <details class="xai-details">
+                    <summary>🧠 View AI Explanation</summary>
+                    <div class="xai-content">
+                      <h4>What was detected?</h4>
+                      <p>{{ explanation.get('what_was_detected', 'Not recorded')|replace('_', ' ') }}</p>
+
+                      <h4>Why was this alert generated?</h4>
+                      <p>{{ explanation.get('why_detected', 'Not recorded') }}</p>
+
+                      {% set xai = explanation.get('xai', {}) %}
+                      {% if xai is mapping and xai %}
+                        <h4>AI Decision Details</h4>
+                        {% for key, value in xai.items() %}
+                          <div class="xai-detail-row">
+                            <strong>{{ key|replace('_', ' ')|title }}:</strong>
+                            <span>{{ value }}</span>
+                          </div>
+                        {% endfor %}
+                      {% endif %}
+
+                      {% set extra = explanation.get('additional_details', {}) %}
+                      {% if extra is mapping and extra %}
+                        <h4>Additional Detection Details</h4>
+                        {% for key, value in extra.items() %}
+                          <div class="xai-detail-row">
+                            <strong>{{ key|replace('_', ' ')|title }}:</strong>
+                            <span>{{ value }}</span>
+                          </div>
+                        {% endfor %}
+                      {% elif extra %}
+                        <p>{{ extra }}</p>
+                      {% endif %}
+                    </div>
+                  </details>
+                {% else %}
+                  <span class="no-evidence">Explanation unavailable</span>
+                {% endif %}
+              </td>
+
+          </tr>
+        {% else %}
+          <tr><td colspan="8" style="text-align:center;color:#8798a2;padding:25px">No incident records available.</td></tr>
+        {% endfor %}
+        </tbody></table>
+      </div>
+    </section>
+    <div class="footer-note">CampusSafetyAI · Security Operations Interface</div>
+  </main>
+</div>
+
+<div id="evidenceModal" class="evidence-modal"
+     onclick="if(event.target===this)closeEvidence()">
+  <button type="button" class="evidence-close"
+          onclick="closeEvidence()" aria-label="Close">&times;</button>
+  <img id="evidenceLarge" src="" alt="Enlarged incident evidence">
+</div>
+<script>
+function openEvidence(button) {
+  document.getElementById("evidenceLarge").src = button.dataset.src;
+  document.getElementById("evidenceModal").classList.add("visible");
+  document.body.style.overflow = "hidden";
+}
+function closeEvidence() {
+  document.getElementById("evidenceModal").classList.remove("visible");
+  document.getElementById("evidenceLarge").src = "";
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeEvidence();
+});
+</script>
+
+
+<script>
+(() => {
+  const initialLatestId = {{ (recent_incidents[0].get('incident_id', '') if recent_incidents else '')|tojson }};
+  const initialNotificationSignature = {{ notification_signature|tojson }};
+  let reloading = false;
+
+  async function refreshDashboardState() {
+    try {
+      const response = await fetch(`/api/dashboard-state?t=${Date.now()}`, { cache: "no-store" });
+      if (!response.ok) return;
+      const state = await response.json();
+
+      const people = document.getElementById("peopleDetectedValue");
+      const restricted = document.getElementById("peopleRestrictedValue");
+      const fps = document.getElementById("processingSpeedValue");
+      const camera = document.getElementById("cameraIdValue");
+      if (people) people.textContent = state.people_count ?? 0;
+      if (restricted) restricted.textContent = state.people_in_area ?? 0;
+      if (fps) fps.innerHTML = `${Number(state.processing_fps || 0).toFixed(1)} <span style="font-size:13px">FPS</span>`;
+      if (camera) camera.textContent = state.camera_id || "CAM-01";
+
+      const online = Boolean(state.camera_online);
+      const badge = document.querySelector(".live-badge");
+      if (badge) badge.lastChild.textContent = online ? "AI HEARTBEAT ACTIVE" : "NO RECENT AI HEARTBEAT";
+      const pulse = document.querySelector(".live-badge .pulse");
+      if (pulse) pulse.classList.toggle("offline", !online);
+
+      const newIncident = (state.latest_incident_id || "") !== initialLatestId;
+      const notificationChanged = (state.notification_signature || "") !== initialNotificationSignature;
+      if ((newIncident || notificationChanged) && !reloading) {
+        reloading = true;
+        window.location.reload();
+      }
+    } catch (error) {
+      console.debug("Dashboard refresh skipped:", error);
+    }
+  }
+
+  refreshDashboardState();
+  window.setInterval(refreshDashboardState, 2500);
+})();
+</script>
+
+</body>
+</html>
